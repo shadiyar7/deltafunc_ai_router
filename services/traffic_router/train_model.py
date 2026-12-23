@@ -1,4 +1,4 @@
-﻿"""Training pipeline for the Smart TDS conversion prediction model."""
+"""Training pipeline for the Smart TDS conversion prediction model."""
 
 from __future__ import annotations
 
@@ -38,15 +38,15 @@ class ModelArtifacts:
 
 def _conversion_probability(geo: str, device: str, time_of_day: str, offer_id: str) -> float:
     """Deterministic domain priors creating realistic learnable conversion patterns."""
-    prob = 0.08
+    prob = 0.06
     if offer_id == "ecom_nike_sale" and geo in {"US", "DE", "GB"}:
         prob += 0.28
     if offer_id == "finance_chase_cc" and geo == "US" and device == "Desktop":
-        prob += 0.42
+        prob += 0.58
     if offer_id == "igaming_brazil_casino" and geo == "BR" and time_of_day in {"Evening", "Night"}:
-        prob += 0.46
+        prob += 0.48
     if offer_id == "nutra_latam_balm" and geo in {"BR", "KZ", "PL"} and device == "Mobile":
-        prob += 0.34
+        prob += 0.36
     if offer_id == "dating_tinder_ww" and device == "Mobile" and time_of_day == "Night":
         prob += 0.38
     if device == "Tablet":
@@ -81,7 +81,9 @@ def build_synthetic_dataset(n_samples: int = 4000, seed: int = 42) -> pd.DataFra
     )
 
 
-def train_and_save_model(model_dir: Path | str = "models", n_samples: int = 4000) -> dict[str, object]:
+def train_and_save_model(
+    model_dir: Path | str = "models", n_samples: int = 4000
+) -> dict[str, object]:
     """Train the TDS RandomForest classifier and persist artifacts via joblib."""
     out_dir = Path(model_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -109,7 +111,8 @@ def train_and_save_model(model_dir: Path | str = "models", n_samples: int = 4000
 
     model = RandomForestClassifier(
         n_estimators=100,
-        max_depth=8,
+        max_depth=12,
+        min_samples_leaf=3,
         random_state=42,
         n_jobs=1,
     )

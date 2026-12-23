@@ -1,4 +1,4 @@
-﻿"""FastAPI service for predictive affiliate traffic routing (TDS) and fraud detection."""
+"""FastAPI service for predictive affiliate traffic routing (TDS) and fraud detection."""
 
 from __future__ import annotations
 

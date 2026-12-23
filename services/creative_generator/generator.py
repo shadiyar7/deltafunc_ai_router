@@ -1,4 +1,4 @@
-﻿"""Typed multilingual ad creative and banner generator."""
+"""Typed multilingual ad creative and banner generator."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-﻿"""Isolation Forest anomaly detection for affiliate click/conversion fraud."""
+"""Isolation Forest anomaly detection for affiliate click/conversion fraud."""
 
 from __future__ import annotations
 
@@ -77,7 +77,9 @@ class TrafficAnomalyDetector:
             cvr = float(row["conversion_rate"])
             clicks = int(row["clicks"])
             if clicks > median_clicks and cvr < median_cvr * 0.25:
-                reason = "High click volume with abnormally low conversion rate (possible bot traffic)"
+                reason = (
+                    "High click volume with abnormally low conversion rate (possible bot traffic)"
+                )
             elif cvr > max(median_cvr * 3.0, 0.25):
                 reason = "Suspiciously high conversion rate (possible conversion stuffing)"
             else:

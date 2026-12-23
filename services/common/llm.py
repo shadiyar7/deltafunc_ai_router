@@ -6,13 +6,11 @@ import json
 import re
 import time
 from collections.abc import Callable
-from typing import Any, Protocol, TypeVar
+from typing import Any, Protocol
 
 from pydantic import BaseModel, Field
 
 from services.common.config import Settings, get_settings
-
-T = TypeVar("T")
 
 _SCAM_SIGNALS: tuple[tuple[str, float, str], ...] = (
     ("guaranteed", 35.0, "Guaranteed return / unrealistic outcome claim"),
@@ -117,7 +115,7 @@ class LLMClient(Protocol):
         ...
 
 
-def _with_retries(fn: Callable[[], T], max_attempts: int = 3, base_delay: float = 0.25) -> T:
+def _with_retries[T](fn: Callable[[], T], max_attempts: int = 3, base_delay: float = 0.25) -> T:
     """Execute an external LLM call with bounded exponential backoff."""
     last_error: Exception | None = None
     for attempt in range(1, max_attempts + 1):
@@ -278,7 +276,8 @@ class MockLLMClient:
         top = rows[0]
         if "avg_risk_score" in top:
             highlights = ", ".join(
-                f"{r.get('category')}: {r.get('offer_count')} offers (avg risk {r.get('avg_risk_score')})"
+                f"{r.get('category')}: {r.get('offer_count')} "
+                f"offers (avg risk {r.get('avg_risk_score')})"
                 for r in rows[:3]
             )
             return f"Category breakdown across {len(rows)} vertical(s) — {highlights}."

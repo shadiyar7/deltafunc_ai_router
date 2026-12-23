@@ -14,7 +14,11 @@ from sqlalchemy.orm import Session, sessionmaker
 from services.common.config import Settings, get_settings
 from services.common.llm import LLMClient, get_llm_client
 from services.offer_analyzer.src.celery_app import celery
-from services.offer_analyzer.src.database import OfferAnalysis, get_sync_session_factory, init_db_sync
+from services.offer_analyzer.src.database import (
+    OfferAnalysis,
+    get_sync_session_factory,
+    init_db_sync,
+)
 
 logger = logging.getLogger(__name__)
 

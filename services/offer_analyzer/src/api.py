@@ -1,4 +1,4 @@
-﻿"""FastAPI gateway for asynchronous affiliate offer ingestion and query API."""
+"""FastAPI gateway for asynchronous affiliate offer ingestion and query API."""
 
 from __future__ import annotations
 

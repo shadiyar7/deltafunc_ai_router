@@ -1,4 +1,4 @@
-﻿"""FastAPI service for safe read-only Text-to-SQL analytics and Qdrant competitor RAG."""
+"""FastAPI service for safe read-only Text-to-SQL analytics and Qdrant competitor RAG."""
 
 from __future__ import annotations
 

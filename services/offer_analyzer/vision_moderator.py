@@ -1,4 +1,4 @@
-﻿"""Banner compliance moderation with zero-key heuristic mode and optional vision API."""
+"""Banner compliance moderation with zero-key heuristic mode and optional vision API."""
 
 from __future__ import annotations
 

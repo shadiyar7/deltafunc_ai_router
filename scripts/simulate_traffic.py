@@ -18,7 +18,9 @@ SAMPLE_OFFERS: list[dict[str, str]] = [
     {
         "offer_id": "crypto_scam_01",
         "title": "Elon Musk's Quantum AI Trading App",
-        "description": "Guaranteed 500% returns in 3 days. Deposit now and become a millionaire. EU, AU.",
+        "description": (
+            "Guaranteed 500% returns in 3 days. Deposit now and become a millionaire. EU, AU."
+        ),
     },
     {
         "offer_id": "nutra_magic_01",
@@ -28,7 +30,9 @@ SAMPLE_OFFERS: list[dict[str, str]] = [
     {
         "offer_id": "ecom_nike_sale",
         "title": "Nike Air Max Spring Clearance",
-        "description": "Official partner. 30% off all Air Max shoes. Target: US, UK, DE. 15% revshare.",
+        "description": (
+            "Official partner. 30% off all Air Max shoes. Target: US, UK, DE. 15% revshare."
+        ),
     },
     {
         "offer_id": "igaming_casino_01",
@@ -58,12 +62,16 @@ SAMPLE_OFFERS: list[dict[str, str]] = [
     {
         "offer_id": "sweepstakes_iphone",
         "title": "Win a Free iPhone 16 Pro Max!",
-        "description": "Enter your email and credit card details for a chance to win. High risk rebill.",
+        "description": (
+            "Enter your email and credit card details for a chance to win. High risk rebill."
+        ),
     },
     {
         "offer_id": "igaming_betting",
         "title": "Bet365 Sportsbook: Legal Betting Promo",
-        "description": "Licensed sports betting in US states (NJ, PA, OH, VA). Strict compliance required.",
+        "description": (
+            "Licensed sports betting in US states (NJ, PA, OH, VA). Strict compliance required."
+        ),
     },
 ]
 

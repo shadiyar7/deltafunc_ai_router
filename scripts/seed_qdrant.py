@@ -76,7 +76,9 @@ def main() -> None:
         search_resp.raise_for_status()
         print("Top semantic hits:")
         for hit in search_resp.json()["hits"]:
-            print(f"  - {hit['offer_id']} ({hit['category']}, score={hit['score']}): {hit['title']}")
+            print(
+                f"  - {hit['offer_id']} ({hit['category']}, score={hit['score']}): {hit['title']}"
+            )
 
 
 if __name__ == "__main__":

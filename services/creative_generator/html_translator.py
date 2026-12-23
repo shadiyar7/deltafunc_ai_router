@@ -6,7 +6,7 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, Tag
 
 
 def _safe_extract_zip(zip_path: Path, destination: Path) -> None:
@@ -40,7 +40,7 @@ def translate_html_zip(
             if soup.title and soup.title.string:
                 soup.title.string = f"[{lang_tag}] {soup.title.string.strip()}"
             heading = soup.find("h1")
-            if heading is not None and heading.string:
+            if isinstance(heading, Tag) and heading.string:
                 heading.string = f"[{lang_tag}] {heading.string.strip()}"
             html_file.write_text(str(soup), encoding="utf-8")
 
