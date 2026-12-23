@@ -9,7 +9,7 @@ WORKDIR /app
 
 RUN pip install --no-cache-dir --upgrade pip
 
-COPY pyproject.toml ./
+COPY pyproject.toml README.md ./
 COPY services ./services
 
 RUN pip install --no-cache-dir . && \
