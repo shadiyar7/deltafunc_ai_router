@@ -1,16 +1,16 @@
-import os
+"""Celery application configuration for asynchronous offer processing."""
+
 from celery import Celery
-from dotenv import load_dotenv
 
-load_dotenv()
+from services.common.config import get_settings
 
-redis_url = os.getenv("REDIS_URL", "redis://localhost:6379/0")
+settings = get_settings()
 
 celery = Celery(
     "offer_analyzer",
-    broker=redis_url,
-    backend=redis_url,
-    include=["src.tasks"]
+    broker=settings.redis_url,
+    backend=settings.redis_url,
+    include=["services.offer_analyzer.src.tasks"],
 )
 
 celery.conf.update(
@@ -19,4 +19,7 @@ celery.conf.update(
     result_serializer="json",
     timezone="UTC",
     enable_utc=True,
+    task_acks_late=True,
+    worker_prefetch_multiplier=1,
+    broker_connection_retry_on_startup=True,
 )

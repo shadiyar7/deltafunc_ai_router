@@ -1,0 +1,1 @@
+"""Offer Analyzer application modules."""
